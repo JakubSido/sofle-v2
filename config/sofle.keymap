@@ -356,9 +356,9 @@
             display-name = "adjust";
             bindings = <
 &none              &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3  &bt BT_SEL 4                               &none            &none            &none            &none            &bt BT_CLR_ALL   &bt BT_CLR
-&ext_power EP_TOG  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &none         &rgb_ug RGB_EFF                            &rgb_ug RGB_TOG  &to CZECH        &to NUM            &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &none
+&ext_power EP_TOG  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &none         &rgb_ug RGB_EFF                            &to BASE         &to CZECH        &to NUM            &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &none
 &none              &none            &none            &none            &none         &none                                      &tog CZECH           &none            &none            &none            &none            &none
-&none              &to BASE         &none            &none            &none         &none            &rgb_ug RGB_TOG    &none  &none            &none            &none            &none            &none            &none
+&none              &none            &none            &none            &none         &none            &rgb_ug RGB_TOG    &none  &none            &none            &none            &none            &none            &none
                                     &none            &none            &none         &none            &none              &none  &none            &none            &none            &none
             >;
         };
@@ -376,7 +376,8 @@
         };
 
         // Czech row: lower+raise then u turns it on, lower+raise then z back
-        // to the F-keys (the default layer). On the Czech host layout the
+        // to the F-keys (the default layer). z / u / i are the Czech QWERTZ
+        // letters: keycodes Y / U / I, side by side on the top letter row. On the Czech host layout the
         // number keycodes type + ě š č ř ž ý á í é; ú stays on [ (right of P)
         // and the ů key types ů itself, as on a Czech keyboard (no ů+letter
         // accent layer here). The § key (right of ů) is the Czech layout's
