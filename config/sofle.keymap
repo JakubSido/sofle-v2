@@ -19,8 +19,18 @@
 #define RAISE 2
 #define ADJUST 3
 #define FN 4
+#define CZECH 5
 #define VIM 6
 #define NUM 7
+#define ACCENT 8
+
+// Czech accents (same as the kanata config in sidoj-home): tap ů (the SEMI key)
+// then a letter. The host layout is Czech, so they go through its dead keys:
+// EQUAL = dead acute, LS(EQUAL) = dead caron, LS(GRAVE) = dead ring. Letter
+// keycodes are QWERTZ-swapped: keycode Y types z, keycode Z types y.
+// Acute: with Shift held the dead key would turn into caron, so a mod-morph
+// sends the dead key without Shift and the letter with it. Nodes are spelled
+// out: a #define can't hold #binding-cells (# is the stringize operator).
 
 
 
@@ -57,6 +67,216 @@
             bindings = <&mo>, <&kp>;
         };
 
+        // ů key: tap = the accent layer for the next key (ů itself is ů+u);
+        // with Shift / AltGr it is the plain key (" and $ on the Czech layout).
+        semi_mm: semi_morph {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&sl ACCENT>, <&kp SEMI>;
+            mods = <(MOD_LSFT|MOD_RSFT|MOD_RALT)>;
+            keep-mods = <(MOD_LSFT|MOD_RSFT|MOD_RALT)>;
+        };
+        hm_semi: homerow_mods_semi {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <125>;
+            require-prior-idle-ms = <50>;
+            flavor = "balanced";
+            bindings = <&kp>, <&semi_mm>;
+            hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41 50 51 52 53 54>;
+            hold-trigger-on-release;
+        };
+        acc_a_lo: acc_a_lo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp A>;
+        };
+        acc_a_up: acc_a_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp LS(A)>;
+        };
+        acc_a: acc_a {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&acc_a_lo>, <&acc_a_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        acc_e_lo: acc_e_lo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp E>;
+        };
+        acc_e_up: acc_e_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp LS(E)>;
+        };
+        acc_e: acc_e {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&acc_e_lo>, <&acc_e_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        acc_i_lo: acc_i_lo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp I>;
+        };
+        acc_i_up: acc_i_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp LS(I)>;
+        };
+        acc_i: acc_i {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&acc_i_lo>, <&acc_i_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        acc_o_lo: acc_o_lo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp O>;
+        };
+        acc_o_up: acc_o_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp LS(O)>;
+        };
+        acc_o: acc_o {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&acc_o_lo>, <&acc_o_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        acc_u_lo: acc_u_lo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp U>;
+        };
+        acc_u_up: acc_u_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp LS(U)>;
+        };
+        acc_u: acc_u {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&acc_u_lo>, <&acc_u_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        acc_y_lo: acc_y_lo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp Z>;
+        };
+        acc_y_up: acc_y_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp EQUAL &kp LS(Z)>;
+        };
+        acc_y: acc_y {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&acc_y_lo>, <&acc_y_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        acc_ec: acc_ec {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp LS(EQUAL) &kp E>;
+        };
+        acc_c: acc_c {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp LS(EQUAL) &kp C>;
+        };
+        acc_d: acc_d {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp LS(EQUAL) &kp D>;
+        };
+        acc_n: acc_n {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp LS(EQUAL) &kp N>;
+        };
+        acc_r: acc_r {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp LS(EQUAL) &kp R>;
+        };
+        acc_s: acc_s {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp LS(EQUAL) &kp S>;
+        };
+        acc_t: acc_t {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp LS(EQUAL) &kp T>;
+        };
+        acc_z: acc_z {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp LS(EQUAL) &kp Y>;
+        };
+        acc_ring_up: acc_ring_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp LS(GRAVE) &kp LS(U)>;
+        };
+        // ů+u: ů (its own key on the Czech layout); with Shift: Ů (dead ring + U).
+        acc_ring: acc_ring {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp SEMI>, <&acc_ring_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
         ctrl_esc: ctrl_escape {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -98,7 +318,7 @@
             bindings = <
 &kp GRAVE  &kp F1  &kp F2    &kp F3    &kp F4     &kp F5                           &kp F6  &kp F7         &kp F8     &kp F9             &kp F10   &kp BSPC
 &kp TAB    &kp Q   &kp W     &kp E     &kp R      &kp T                            &kp Y   &kp U          &kp I      &kp O              &kp P     &kp LBKT
-&ctrl_esc LCTRL ESC   &hm LGUI A   &hm LALT S   &hm LCTRL D   &hm LSHFT F   &kp G                            &kp H   &hm_r RSHFT J   &hm_r RCTRL K   &hm_r RALT L   &hm_r RGUI SEMI  &kp SINGLE_QUOTE
+&ctrl_esc LCTRL ESC   &hm LGUI A   &hm LALT S   &hm LCTRL D   &hm LSHFT F   &kp G                            &kp H   &hm_r RSHFT J   &hm_r RCTRL K   &hm_r RALT L   &hm_semi RGUI 0  &kp SINGLE_QUOTE
 &kp LSHFT  &kp Z   &kp X     &kp C     &kp V      &kp B   &kp C_MUTE    &kp HOME   &kp N   &kp M          &kp COMMA  &kp DOT            &kp FSLH  &kp DEL
                    &kp LGUI  &kp LALT  &kp RCTRL  &mo 1   &kp ENTER     &lt_spc VIM SPACE  &mo 2   &kp RIGHT_ALT  &mo 4      &kp RIGHT_CONTROL
             >;
@@ -136,9 +356,9 @@
             display-name = "adjust";
             bindings = <
 &none              &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3  &bt BT_SEL 4                               &none            &none            &none            &none            &bt BT_CLR_ALL   &bt BT_CLR
-&ext_power EP_TOG  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &none         &rgb_ug RGB_EFF                            &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &rgb_ug RGB_BRD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &none
-&none              &none            &none            &none            &none         &none                                      &tog 5           &none            &none            &none            &none            &none
-&none              &none            &none            &none            &none         &none            &rgb_ug RGB_TOG    &none  &none            &none            &none            &none            &none            &none
+&ext_power EP_TOG  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &none         &rgb_ug RGB_EFF                            &rgb_ug RGB_TOG  &to CZECH        &to NUM            &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &none
+&none              &none            &none            &none            &none         &none                                      &tog CZECH           &none            &none            &none            &none            &none
+&none              &to BASE         &none            &none            &none         &none            &rgb_ug RGB_TOG    &none  &none            &none            &none            &none            &none            &none
                                     &none            &none            &none         &none            &none              &none  &none            &none            &none            &none
             >;
         };
@@ -155,12 +375,17 @@
             // sensor-bindings = <&inc_dec_kp 0 0>, <&inc_dec_kp 0 0>;
         };
 
-        f-based {
-            display-name = "f-based";
+        // Czech row: lower+raise then u turns it on, lower+raise then z back
+        // to the F-keys (the default layer). On the Czech host layout the
+        // number keycodes type + ě š č ř ž ý á í é; ú stays on [ (right of P)
+        // and the ů key types ů itself, as on a Czech keyboard (no ů+letter
+        // accent layer here).
+        czech_row {
+            display-name = "czech";
             bindings = <
 &trans  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5                    &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &hm_r RGUI SEMI  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &mo 1   &trans    &trans  &mo 2   &trans  &trans  &trans
             >;
@@ -177,16 +402,34 @@
             >;
         };
 
+        // Numpad with 5 on k: / * - over 7 8 9, - on p, + on ů, Enter two
+        // keys high (/ and the outer right thumb), right thumbs below m , . /:
+        // nothing, 0, ., Enter. Held: d+f together; switched
+        // on: lower+raise then i (lower+raise then z: back to the F-keys).
         num_layer {
             display-name = "numbers";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans       &trans         &kp KP_SLASH   &kp KP_ASTERISK  &kp KP_MINUS   &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans       &kp KP_N7      &kp KP_N8        &kp KP_N9      &kp KP_PLUS   &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans       &kp KP_N7      &kp KP_N8        &kp KP_N9      &kp KP_MINUS  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans       &kp KP_N4      &kp KP_N5        &kp KP_N6      &kp KP_PLUS   &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans       &kp KP_N1      &kp KP_N2        &kp KP_N3      &kp KP_ENTER  &trans
-                &trans  &trans  &trans  &trans  &trans    &trans  &kp KP_N0    &kp KP_N0      &kp KP_DOT       &kp KP_ENTER   &trans
+                &trans  &trans  &trans  &trans  &trans    &trans  &none        &kp KP_N0      &kp KP_DOT       &kp KP_ENTER
             >;
         };
 
+        accent_layer {
+            display-name = "accent";
+            // One key after ů (sticky, 2 s): ě é ř ť ž ů í ó / á š ď ú / ý č ň.
+            bindings = <
+&trans  &trans    &trans     &trans    &trans    &trans                    &trans   &trans     &trans    &trans    &trans  &trans
+&trans  &trans    &acc_ec    &acc_e    &acc_r    &acc_t                    &acc_z   &acc_ring  &acc_i    &acc_o    &trans  &trans
+&trans  &acc_a    &acc_s     &acc_d    &trans    &trans                    &trans   &acc_u     &trans    &trans    &trans  &trans
+&trans  &acc_y    &trans     &acc_c    &trans    &trans  &trans    &trans  &acc_n   &trans     &trans    &trans    &trans  &trans
+                  &trans     &trans    &trans    &trans  &trans    &trans  &trans   &trans     &trans    &trans
+            >;
+        };
     };
 };
+
+// The accent layer lasts for one key, or 2 s.
+&sl { release-after-ms = <2000>; };
