@@ -379,13 +379,15 @@
         // to the F-keys (the default layer). On the Czech host layout the
         // number keycodes type + ě š č ř ž ý á í é; ú stays on [ (right of P)
         // and the ů key types ů itself, as on a Czech keyboard (no ů+letter
-        // accent layer here).
+        // accent layer here). The § key (right of ů) is the Czech layout's
+        // dead keys instead: tap = čárka ´, Shift = háček ˇ, then the letter
+        // (ˇ t = ť, ˇ d = ď, ˇ n = ň, ´ o = ó; Shift on the letter for capitals).
         czech_row {
             display-name = "czech";
             bindings = <
 &trans  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5                    &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &hm_r RGUI SEMI  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &hm_r RGUI SEMI  &kp EQUAL
 &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &mo 1   &trans    &trans  &mo 2   &trans  &trans  &trans
             >;
