@@ -406,7 +406,7 @@
 
         // Numpad with 5 on k: / * - over 7 8 9, - on p, + on ů, Enter two
         // keys high (/ and the outer right thumb), right thumbs below m , . /:
-        // nothing, 0, ., Enter. Held: d+f together; switched
+        // raise (stays: lower+raise then z leaves the numpad), 0, ., Enter. Held: d+f together; switched
         // on: lower+raise then i (lower+raise then z: back to the F-keys).
         num_layer {
             display-name = "numbers";
@@ -415,7 +415,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans       &kp KP_N7      &kp KP_N8        &kp KP_N9      &kp KP_MINUS  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans       &kp KP_N4      &kp KP_N5        &kp KP_N6      &kp KP_PLUS   &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans       &kp KP_N1      &kp KP_N2        &kp KP_N3      &kp KP_ENTER  &trans
-                &trans  &trans  &trans  &trans  &trans    &trans  &none        &kp KP_N0      &kp KP_DOT       &kp KP_ENTER
+                &trans  &trans  &trans  &trans  &trans    &trans  &trans       &kp KP_N0      &kp KP_DOT       &kp KP_ENTER
             >;
         };
 
